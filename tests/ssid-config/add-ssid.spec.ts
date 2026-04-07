@@ -1,0 +1,35 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('https://new.cloud.netstream.net.in/auth/login');
+  await page.getByRole('textbox', { name: 'Email address:' }).click();
+  await page.getByRole('textbox', { name: 'Email address:' }).fill('mdahiya9728+1@gmail.com');
+  await page.getByRole('textbox', { name: 'Password:' }).click();
+  await page.getByRole('textbox', { name: 'Password:' }).fill('Airpro#123');
+  await page.locator('span').nth(1).click();
+  await page.getByRole('button', { name: 'Log In' }).click();
+  await page.getByRole('link', { name: 'Wireless' }).click();
+  await page.getByRole('link', { name: 'Basic' }).click();
+  await page.getByRole('button', { name: 'All' }).click();
+  await page.locator('#nb-option-5').click();
+  await page.getByRole('button', { name: 'Add' }).click();
+  await page.getByRole('button', { name: 'Select a Network ID' }).click();
+  await page.locator('#nb-option-16').click();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await page.getByRole('textbox', { name: 'SSID *' }).click();
+  await page.getByRole('textbox', { name: 'SSID *' }).fill('Airpro-Wifi2');
+  await page.getByRole('button', { name: 'NAT' }).click();
+  await page.locator('#nb-option-25').click();
+  await page.getByRole('spinbutton', { name: 'VLAN ID (0-4094) *' }).click();
+  await page.getByRole('spinbutton', { name: 'VLAN ID (0-4094) *' }).fill('1');
+  await page.getByRole('button', { name: 'OPEN' }).click();
+  await page.getByText('WPA/WPA2-PSK').click();
+  await page.getByRole('textbox', { name: 'Password (key) *' }).click();
+  await page.getByRole('textbox', { name: 'Password (key) *' }).fill('airpro#123');
+  await page.locator('.toggle').click();
+  await page.locator('.custom-checkbox').first().click();
+  await page.locator('nb-checkbox:nth-child(2) > .label > .custom-checkbox').click();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await page.getByRole('button', { name: 'Confirm & Deploy' }).click();
+});
